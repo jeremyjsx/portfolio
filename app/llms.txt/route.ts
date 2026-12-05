@@ -1,9 +1,7 @@
-import { getAgentBriefMarkdown } from "@/lib/site/agent-brief";
+import { getLlmsTxt } from "@/lib/agents/llms-txt";
 
 export function GET() {
-  const body = getAgentBriefMarkdown();
-
-  return new Response(body, {
+  return new Response(getLlmsTxt(), {
     headers: {
       "Content-Type": "text/plain; charset=utf-8",
       "Cache-Control": "public, max-age=3600",

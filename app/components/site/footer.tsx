@@ -1,7 +1,7 @@
 import { ArrowIcon } from "@/app/components/icons/arrow-icon";
 import { FocusMarquee } from "@/app/components/site/focus-marquee";
 import { PageColumn } from "@/app/components/ui/page-column";
-import { contactLinks, site } from "@/lib/site/site";
+import { contactLinks, footerMetaLinks, site } from "@/lib/site/site";
 
 export function SiteFooter() {
   return (
@@ -54,6 +54,24 @@ export function SiteFooter() {
                   </span>
                 );
               })}
+            </p>
+            <p className="type-body-sm m-0">
+              {footerMetaLinks.map((link, index) => (
+                <span key={link.label}>
+                  {index > 0 ? (
+                    <span className="text-muted/40" aria-hidden>
+                      {" "}
+                      ·{" "}
+                    </span>
+                  ) : null}
+                  <a
+                    href={link.href}
+                    className="text-muted no-underline transition-colors hover:text-foreground"
+                  >
+                    {link.label}
+                  </a>
+                </span>
+              ))}
             </p>
           </div>
         </div>

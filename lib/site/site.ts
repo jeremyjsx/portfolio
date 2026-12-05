@@ -1,3 +1,6 @@
+/** Canonical public origin (no trailing slash). */
+export const SITE_URL = "https://0xjeremy.com";
+
 export const heroPaddingTop = "1.5rem";
 export const heroSubpagePaddingTop = "1.25rem";
 
@@ -32,7 +35,7 @@ export const site = {
     github: "https://github.com/jeremyjsx",
     linkedin: "https://www.linkedin.com/in/jeremydev/",
     twitter: "https://x.com/jeremyjsx",
-    portfolio: "https://0xjeremy.vercel.app",
+    portfolio: SITE_URL,
     email: "mailto:jeremy.mosquera@outlook.com",
   },
   getInTouch: {
@@ -96,3 +99,14 @@ export const stats = [
   },
   { value: "OSS", suffix: "", label: "Contributor" },
 ] as const;
+
+/** Footer secondary links: trust pages and machine-readable docs. */
+export const footerMetaLinks = [
+  { label: "Contact", href: "/contact" },
+  { label: "Developers", href: "/developers" },
+  { label: "llms.txt", href: "/llms.txt" },
+  { label: "Privacy", href: "/privacy" },
+] as const;
+
+/** Plain email address (no `mailto:`). */
+export const contactEmail = site.links.email.replace(/^mailto:/i, "");

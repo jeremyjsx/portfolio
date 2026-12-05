@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { methodNotAllowed, postNotFound } from "@/lib/api/errors";
 import { isValidClapSlug } from "@/lib/writing/claps";
 import {
   getOrCreateVisitorId,
@@ -15,7 +16,7 @@ export async function POST(_request: Request, context: RouteContext) {
   const { slug } = await context.params;
 
   if (!isValidClapSlug(slug)) {
-    return NextResponse.json({ error: "Not found" }, { status: 404 });
+    return postNotFound(slug);
   }
 
   const { visitorId, shouldSetCookie } = await getOrCreateVisitorId();
@@ -35,3 +36,11 @@ export async function POST(_request: Request, context: RouteContext) {
     shouldSetCookie,
   );
 }
+
+const notAllowed = methodNotAllowed(["POST"]);
+export {
+  notAllowed as GET,
+  notAllowed as PUT,
+  notAllowed as PATCH,
+  notAllowed as DELETE,
+};

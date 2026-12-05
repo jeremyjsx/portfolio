@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowIcon } from "@/app/components/icons/arrow-icon";
 import { PageColumn } from "@/app/components/ui/page-column";
 import { WritingEntry } from "@/app/components/writing/entry";
+import { pageAlternates } from "@/lib/site/page-metadata";
 import { site } from "@/lib/site/site";
 import { getWritingEntries } from "@/lib/writing/posts";
 
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
   title: `Writing - ${site.fullName}`,
   description:
     "Notes on shipping backend systems, certifications, APIs, and the operational side of building with Claude.",
+  alternates: pageAlternates("/writing"),
 };
 
 export default function WritingPage() {
