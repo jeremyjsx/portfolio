@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { apiError, methodNotAllowed, postNotFound } from "@/lib/api/errors";
 import {
   CLAP_MAX_AMOUNT_PER_REQUEST,
   addClaps,
@@ -18,7 +19,7 @@ export async function GET(_request: Request, context: RouteContext) {
   const { slug } = await context.params;
 
   if (!isValidClapSlug(slug)) {
-    return NextResponse.json({ error: "Not found" }, { status: 404 });
+    return postNotFound(slug);
   }
 
   const { visitorId, shouldSetCookie } = await getOrCreateVisitorId();
@@ -35,7 +36,7 @@ export async function POST(request: Request, context: RouteContext) {
   const { slug } = await context.params;
 
   if (!isValidClapSlug(slug)) {
-    return NextResponse.json({ error: "Not found" }, { status: 404 });
+    return postNotFound(slug);
   }
 
   let amount = 1;
@@ -49,9 +50,11 @@ export async function POST(request: Request, context: RouteContext) {
   }
 
   if (amount < 1 || amount > CLAP_MAX_AMOUNT_PER_REQUEST) {
-    return NextResponse.json(
-      { error: `amount must be between 1 and ${CLAP_MAX_AMOUNT_PER_REQUEST}` },
-      { status: 400 },
+    return apiError(
+      400,
+      "invalid_amount",
+      `amount must be between 1 and ${CLAP_MAX_AMOUNT_PER_REQUEST}.`,
+      `Send a JSON body like {"amount": 1} with an integer from 1 to ${CLAP_MAX_AMOUNT_PER_REQUEST}, or omit the body to add one clap.`,
     );
   }
 
@@ -60,7 +63,13 @@ export async function POST(request: Request, context: RouteContext) {
 
   if (!counts) {
     return withVisitorCookie(
-      NextResponse.json({ error: "Claps unavailable" }, { status: 503 }),
+      apiError(
+        503,
+        "service_unavailable",
+        "Claps are temporarily unavailable.",
+        "The counter store is not reachable. Retry later; reads keep working and return zeros.",
+        { "Retry-After": "300" },
+      ),
       visitorId,
       shouldSetCookie,
     );
@@ -72,3 +81,6 @@ export async function POST(request: Request, context: RouteContext) {
     shouldSetCookie,
   );
 }
+
+const notAllowed = methodNotAllowed(["GET", "POST"]);
+export { notAllowed as PUT, notAllowed as PATCH, notAllowed as DELETE };

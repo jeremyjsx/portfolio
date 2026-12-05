@@ -4,12 +4,14 @@ import { ArrowIcon } from "@/app/components/icons/arrow-icon";
 import { PageColumn } from "@/app/components/ui/page-column";
 import { ProjectCard } from "@/app/components/projects/project-card";
 import { projects } from "@/lib/projects/projects";
+import { pageAlternates } from "@/lib/site/page-metadata";
 import { site } from "@/lib/site/site";
 
 export const metadata: Metadata = {
   title: `Projects - ${site.fullName}`,
   description:
     "Backend systems, pipelines, and open source - e-commerce APIs, RSS intelligence, and workflow tooling.",
+  alternates: pageAlternates("/projects"),
 };
 
 export default function ProjectsPage() {

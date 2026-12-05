@@ -1,10 +1,10 @@
 # Portfolio
 
-Personal site for [Jeremy Mosquera](https://0xjeremy.vercel.app) — backend engineer focused on APIs, cloud, and developer tooling.
+Personal site for [Jeremy Mosquera](https://0xjeremy.com) — backend engineer focused on APIs, cloud, and developer tooling.
 
 ![Open Graph](./app/opengraph-image.png)
 
-**Live:** [0xjeremy.vercel.app](https://0xjeremy.vercel.app)
+**Live:** [0xjeremy.com](https://0xjeremy.com)
 
 ## Run locally
 
@@ -31,7 +31,17 @@ bun run lint    # ESLint
 | `/projects/[slug]` | Case study |
 | `/writing` | Posts |
 | `/writing/[slug]` | Post |
-| `/llms.txt` | Agent brief for recruiters' tools |
+| `/contact`, `/privacy`, `/developers` | Contact, privacy, API docs |
+| `/llms.txt` | llmstxt.org index for agents |
+| `/llms-full.txt` | Full agent brief (Markdown) |
+| `/md/*` | Markdown twin of every page (also via `Accept: text/markdown`) |
+| `/openapi.json`, `/api` | OpenAPI 3.1 spec, API index |
+| `/sitemap.xml`, `/robots.txt` | Crawl files |
+
+```bash
+bun run test                                     # unit tests (vitest)
+E2E_BASE_URL=http://localhost:3000 bun run test:e2e  # live checks against a running server
+```
 
 ## Stack
 

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { AgentKnowMe } from "@/app/components/agent-know-me";
 import { HeroCta } from "@/app/components/hero/cta";
 import { ExperienceTimeline } from "@/app/components/experience/timeline";
@@ -7,14 +8,24 @@ import { SectionHeading } from "@/app/components/ui/section-heading";
 import { WritingEntry } from "@/app/components/writing/entry";
 import { homeProjects } from "@/lib/projects/projects";
 import { getAgentBriefMarkdown } from "@/lib/site/agent-brief";
+import { pageAlternates } from "@/lib/site/page-metadata";
 import { site, stats } from "@/lib/site/site";
+import { getHomeJsonLd, serializeJsonLd } from "@/lib/site/structured-data";
 import { getWritingEntries, writingHomePreviewCount } from "@/lib/writing/posts";
+
+export const metadata: Metadata = {
+  alternates: pageAlternates("/"),
+};
 
 export default function Home() {
   const writingEntries = getWritingEntries();
   const brief = getAgentBriefMarkdown();
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(getHomeJsonLd()) }}
+      />
       <PageColumn variant="hero">
         <h1 className="type-h1 m-0">
           Hello, I&apos;m <AgentKnowMe brief={brief} name={site.name} />.

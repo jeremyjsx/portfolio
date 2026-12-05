@@ -13,6 +13,7 @@ import {
   getPublishedWritingPost,
   listPublishedWritingPosts,
 } from "@/lib/writing/posts";
+import { pageAlternates } from "@/lib/site/page-metadata";
 import { site } from "@/lib/site/site";
 
 type WritingPostPageProps = {
@@ -36,6 +37,7 @@ export async function generateMetadata({
   return {
     title: `${post.title} - ${site.fullName}`,
     description: post.excerpt || post.title,
+    alternates: pageAlternates(`/writing/${slug}`),
   };
 }
 

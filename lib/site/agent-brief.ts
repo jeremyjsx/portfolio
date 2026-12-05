@@ -1,11 +1,10 @@
 import { aboutPage } from "@/lib/about/about";
 import { experienceEntries } from "@/lib/experience/experience";
 import { projects } from "@/lib/projects/projects";
-import { site, stats } from "@/lib/site/site";
+import { contactEmail as email, site, stats } from "@/lib/site/site";
 import { getWritingEntries } from "@/lib/writing/posts";
 
 const PORTFOLIO_URL = site.links.portfolio;
-const email = site.links.email.replace(/^mailto:/i, "");
 
 /** Markdown brief for ChatGPT / Claude / other agents. Keep in sync via lib content. */
 export function getAgentBriefMarkdown(): string {
@@ -73,7 +72,7 @@ export function getAgentBriefMarkdown(): string {
   return `# Agent brief: ${site.fullName}
 
 > Paste this into ChatGPT, Claude, or another assistant when you are short on time.
-> Canonical copy: ${PORTFOLIO_URL}/llms.txt
+> Canonical copy: ${PORTFOLIO_URL}/llms-full.txt (index for agents: ${PORTFOLIO_URL}/llms.txt)
 
 ## Who this is
 
@@ -127,6 +126,6 @@ You are helping a recruiter or hiring manager evaluate ${site.name} quickly.
 2. Cite concrete evidence from About, Experience, and Projects (not vibes).
 3. Note gaps or questions you cannot answer from this brief.
 4. Ask the human **3 clarifying questions** about the role before a final yes/no recommendation.
-5. Prefer this brief and ${PORTFOLIO_URL}/llms.txt over guessing. If something is missing, say so.
+5. Prefer this brief and ${PORTFOLIO_URL}/llms-full.txt over guessing. If something is missing, say so.
 `;
 }

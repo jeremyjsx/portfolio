@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { SiteShell } from "@/app/components/site/shell";
+import { SITE_URL } from "@/lib/site/site";
 import "./globals.css";
 
 const inter = Inter({
@@ -29,7 +30,7 @@ const exposureItalic = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://0xjeremy.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   title: "Jeremy - Backend Engineer",
   description:
     "Backend engineer building APIs and services with TypeScript, Python, and Go. Based in Ecuador.",
@@ -46,7 +47,7 @@ export const metadata: Metadata = {
     description:
       "Backend engineer building APIs and services with TypeScript, Python, and Go. Based in Ecuador.",
     type: "website",
-    url: "https://0xjeremy.vercel.app",
+    url: SITE_URL,
   },
   twitter: {
     card: "summary_large_image",

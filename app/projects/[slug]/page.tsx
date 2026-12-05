@@ -9,6 +9,7 @@ import { ProjectCaseActions } from "@/app/components/projects/project-case-actio
 import { ProjectCaseBody } from "@/app/components/projects/project-case-body";
 import { getProjectCaseStudy } from "@/lib/projects/cases";
 import { getProjectBySlug, projects } from "@/lib/projects/projects";
+import { pageAlternates } from "@/lib/site/page-metadata";
 import { site } from "@/lib/site/site";
 
 type ProjectCasePageProps = {
@@ -33,6 +34,7 @@ export async function generateMetadata({
   return {
     title: `${project.name} - ${site.fullName}`,
     description: project.description,
+    alternates: pageAlternates(`/projects/${slug}`),
   };
 }
 

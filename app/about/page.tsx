@@ -4,11 +4,13 @@ import Link from "next/link";
 import { ArrowIcon } from "@/app/components/icons/arrow-icon";
 import { PageColumn } from "@/app/components/ui/page-column";
 import { aboutPage } from "@/lib/about/about";
+import { pageAlternates } from "@/lib/site/page-metadata";
 import { site } from "@/lib/site/site";
 
 export const metadata: Metadata = {
   title: `About - ${site.fullName}`,
   description: aboutPage.lead,
+  alternates: pageAlternates("/about"),
 };
 
 export default function AboutPage() {

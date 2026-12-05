@@ -13,7 +13,10 @@ npm run lint     # ESLint
 npm start        # serve production build
 ```
 
-No test suite is configured.
+```bash
+npm test                                          # vitest unit tests (tests/unit)
+E2E_BASE_URL=http://localhost:3000 npm run test:e2e   # live checks (tests/e2e)
+```
 
 ## Stack
 
@@ -75,3 +78,11 @@ The design system lives entirely in `app/globals.css`:
 - `/projects` — project grid; `/projects/[slug]` — case study from `content/projects/`
 - `/writing` — `app/writing/page.tsx`: published posts from `content/writing/`
 - `/writing/[slug]` — `app/writing/[slug]/page.tsx`: single post markdown body
+- `/contact`, `/privacy`, `/developers` — Markdown bodies in `lib/site/info-pages.ts`
+
+### Agent surface (`lib/agents/`, `lib/api/`, `proxy.ts`)
+
+- `proxy.ts` negotiates `Accept` on page routes: `text/markdown` → rewrite to `/md/*`, neither HTML nor Markdown → 406, unknown `/writing/*` or `/projects/*` slugs → real 404 (those routes stream a 200 shell otherwise).
+- `lib/agents/page-markdown.ts` is the single list of page paths (sitemap, `/md`, 404 body). Add new pages there.
+- API errors are RFC 9457 `application/problem+json` via `lib/api/errors.ts`; keep `lib/api/openapi.ts` in sync with `app/api/`.
+- Canonical origin is `SITE_URL` in `lib/site/site.ts`.
